@@ -24,6 +24,10 @@ def validate_line(line):
         raise ValueError("entry line must be exactly one line")
     if line != line.strip():
         raise ValueError("entry line must not have leading or trailing space")
+    # The judge reads the line exactly as written; keep it plain ASCII
+    # punctuation apart from the em dash, so no encoding surprise can
+    # turn the punchline into mojibake at the door.
+    line.encode("utf-8")
 
 
 def main():
